@@ -5,7 +5,7 @@ Accordatore per basso a 4 corde e chitarra a 6 corde, componente della suite
 app autonoma su un ingresso PipeWire e come **pedale virtuale** per la futura
 pedaliera Falco Effects, con lo stesso motore e lo stesso display.
 
-Stato: **0.1.0 Alpha 1**. [English README](README.md) ·
+Stato: **0.1.0 Alpha 2**. [English README](README.md) ·
 [Guida all'uso](HOWTO.it.md) · [How to use](HOWTO.md) ·
 [Architettura e decisioni](docs/ARCHITETTURA.md) · [Stato dei lavori](TODO.md)
 
@@ -21,12 +21,22 @@ Stato: **0.1.0 Alpha 1**. [English README](README.md) ·
 - Nota grande con ottava, arco −50…+50 cent, frecce ▶ ◀ (calante: alza;
   crescente: abbassa), cent con segno in cifre e parola leggibile senza colore.
   Verde stabile entro ±3 cent per 100 ms, perso oltre ±5.
+- In fondo al display l'elenco di come va accordata ogni corda
+  (`6·E2 5·A2 4·D3 …`), con la corda in accordatura evidenziata.
 - Distingue nessun ingresso, silenzio, segnale instabile; nessun verde residuo.
 - Un solo canale di un dispositivo alla volta, mai la somma L+R; alias, strumento
   e preset ricordati per porta; attesa della riconnessione senza ripiegare sul
   microfono del notebook.
+- Pulsante **ON / OFF**: spento libera l'ingresso e ferma ogni analisi,
+  quando l'accordatore non serve; il display mostra BYPASS.
+- Colori del display: **Studio** (verde acqua), **Arancione**, **Rosso**,
+  **Giallo**. L'accordato è sempre verde.
 - Nessuna modifica a quantum, rate o impostazioni di PipeWire; nessuna uscita
   audio; funziona anche con Mixer e Recorder chiusi.
+
+| Arancione | Rosso | Giallo |
+|---|---|---|
+| ![Arancione](docs/theme-orange.png) | ![Rosso](docs/theme-red.png) | ![Giallo](docs/theme-yellow.png) |
 
 ## Installare (Fedora 45)
 
@@ -34,7 +44,7 @@ Scarica l'RPM dalle
 [release](https://github.com/markhawks/FalcoTuner/releases) e installalo:
 
 ```bash
-sudo dnf install ./falcotuner-0.1.0-0.1.alpha1.fc45.x86_64.rpm
+sudo dnf install ./falcotuner-0.1.0-0.2.alpha2.fc45.x86_64.rpm
 ```
 
 Installa `falcotuner`, `falco-pedal-host` e la voce nel menu di GNOME
@@ -74,7 +84,8 @@ In alto due pulsanti compatti: **ingresso** (es. `PCM2900C · 1` o l'alias,
 con la matita per rinominarlo) e **accordatura** (es. `D Standard`); le
 opzioni con i nomi completi compaiono solo premendoli. La sorgente scelta è
 scritta anche nel display, accanto al livello IN. Sul
-fianco destro **BASS/GUITAR** in verticale: un clic cambia strumento. Sotto il
+fianco destro, dall'alto: **ON/OFF** con spia, **BASS/GUITAR** in verticale
+(un clic cambia strumento) e il pallino del **colore del display**. Sotto il
 display le corde: clic per fissare, di nuovo clic per l'automatico.
 
 Con la M-Track Duo l'elenco mostra, per esempio,

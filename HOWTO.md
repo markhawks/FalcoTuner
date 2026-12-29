@@ -5,9 +5,9 @@
 ![Falco Tuner](docs/standalone-demo.png)
 
 At the top are the **input** button, the pencil to rename it and the
-**tuning** button. The display fills the middle; **BASS / GUITAR** is on the
-right side, the strings are under the display, and the status line is at the
-bottom.
+**tuning** button. The display fills the middle. On the right side, from the
+top: **ON / OFF**, **BASS / GUITAR** and the **display colour** dot. The
+strings are under the display and the status line is at the bottom.
 
 ## Choose the input
 
@@ -34,6 +34,23 @@ switches to another input, for example the laptop microphone.
   **Chromatic**. The list shows the strings of each tuning; the button shows
   only its name.
 
+## Turn the tuner on and off
+
+Press **ON / OFF** at the top right. When it is off (LED dark) the input is
+released, nothing is analysed and the display shows **BYPASS**: useful when
+you are playing and do not need the tuner. Your input, instrument and tuning
+stay as they are; press it again to tune. The state is remembered at the
+next start.
+
+![Tuner off](docs/standalone-off.png)
+
+## Display colour
+
+Press the coloured dot at the bottom right and pick **Studio** (teal, the
+suite's colour), **Orange**, **Red** or **Yellow**. The marks take the
+theme's colour; flat and sharp are told by the arrow and the word, and in
+tune is always **green**. The choice is remembered.
+
 ## Tune
 
 1. Play one string, letting it ring.
@@ -44,6 +61,12 @@ switches to another input, for example the laptop microphone.
    - **◀ red, SHARP · TUNE DOWN**: the string is high, loosen it;
    - **green, IN TUNE**: within ±3 cents for 100 ms.
 4. The number below the note is the deviation in cents, with its sign.
+5. The bottom line of the display shows how every string must be tuned in
+   the chosen tuning, for example `6·E2 5·A2 4·D3 3·G3 2·B3 1·E4`. The string
+   you are tuning is highlighted, green when it is in tune. It changes with
+   the tuning and the instrument.
+
+   ![Guitar in Drop D, orange display](docs/display-guitar-dropd.png)
 
 The string is recognised automatically. To tune a string that is very far
 off, click it under the display (or press **1–6**, string number): it stays
@@ -95,6 +118,8 @@ chain.
 | `--demo` | simulated strings, no PipeWire |
 | `--lang en` / `--lang it` | language for this session |
 | `--size WxH` | window size |
+| `--theme NAME` | display colour: `studio`, `orange`, `red`, `yellow` |
+| `--off` | start with the tuner off |
 | `--snapshot FILE` | save the window as PNG and exit |
 
 Preferences are in `~/.config/falcotuner/settings`. The language follows

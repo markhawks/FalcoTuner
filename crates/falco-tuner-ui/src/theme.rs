@@ -26,6 +26,15 @@ const CSS: &str = r#"
 .top windowcontrols button {min-width:26px;min-height:26px;padding:2px;border-radius:13px;background:#24282d;border:1px solid #4a5056;color:#e8ecee;}
 .top windowcontrols button:hover {background:#424850;}
 .top windowcontrols button.close:hover {background:#7a2a2c;border-color:#ff8569;}
+.power, .theme-button > button {min-width:56px;padding:6px 4px;border-radius:10px;border:2px solid #090909;
+  background:linear-gradient(90deg,#1b1e22,#30353a 40%,#1b1e22);color:#8a979b;}
+.power:hover, .theme-button > button:hover {background:linear-gradient(90deg,#24282d,#3a3f45 40%,#24282d);}
+.power-label {font:bold 13px sans-serif;letter-spacing:1px;}
+.power.on .power-label {color:#e8f4f5;}
+.power-led {min-width:10px;min-height:10px;border-radius:5px;background:#3a1514;border:1px solid #090909;}
+.power.on .power-led {background:#47ff76;box-shadow:0 0 8px #47ff76;}
+.theme-choice {padding:4px 10px;}
+.theme-button.compact > button {min-width:34px;padding:4px;}
 .top .stacked-legend {font:bold 9px sans-serif;margin-left:3px;}
 .top dropdown button {min-height:26px;padding-top:1px;padding-bottom:1px;}
 .pedal-body {background:linear-gradient(#3a4047,#1c2024 60%,#121417);border:2px solid #08090a;border-radius:18px;

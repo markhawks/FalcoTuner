@@ -119,6 +119,7 @@ struct Host {
     footswitch: Footswitch,
     /// Source shown on the display next to the input level.
     source: String,
+    theme: falco_tuner_ui::DisplayTheme,
     levels: [f64; 5],
     ticks: u32,
 }
@@ -186,6 +187,7 @@ fn build(app: &gtk::Application, args: &Args) {
         session: 0,
         footswitch: Footswitch::default(),
         source: tr("Test string", "Corda di prova").into(),
+        theme: Default::default(),
         levels: [0.; 5],
         ticks: 0,
     }));
@@ -203,7 +205,7 @@ fn build(app: &gtk::Application, args: &Args) {
         &win,
         "Falco Pedal Host",
         "Test host · Pedal Mode",
-        "Alpha 1",
+        "Alpha 2",
     );
     let legend = gtk::Label::new(None);
     legend.add_css_class("legend");
@@ -361,6 +363,10 @@ fn build(app: &gtk::Application, args: &Args) {
     let preset_dd = compact_dropdown(14);
     head.append(&pname);
     head.append(&preset_dd);
+    let h = host.clone();
+    let theme_button = falco_tuner_ui::ThemeButton::new(move |t| h.borrow_mut().theme = t);
+    theme_button.widget().add_css_class("compact");
+    head.append(theme_button.widget());
     let display = TunerDisplay::new();
     let h = host.clone();
     let strings = StringRow::new(move |p| h.borrow_mut().view.pin(p));
@@ -629,6 +635,7 @@ fn build(app: &gtk::Application, args: &Args) {
                 .into()
             }),
             source: Some(hb.source.clone()),
+            theme: hb.theme,
         });
         inst_sw.set(t.instrument());
         strings_w.update(&reading, t.pinned());

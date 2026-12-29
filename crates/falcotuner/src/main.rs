@@ -4,6 +4,7 @@ mod app;
 mod demo;
 mod settings;
 
+use falco_tuner_ui::DisplayTheme;
 use falco_tuner_ui::i18n::{self, Lang, tr};
 use gtk4::{self as gtk, glib, prelude::*};
 use std::path::PathBuf;
@@ -12,7 +13,7 @@ use std::rc::Rc;
 pub const APP_ID: &str = "io.github.markhawks.FalcoTuner";
 pub const APP_NAME: &str = "FalcoTuner";
 /// Pre-release name shown in About, matching the RPM release.
-pub const STAGE: &str = "Alpha 1";
+pub const STAGE: &str = "Alpha 2";
 
 #[derive(Debug, PartialEq)]
 pub struct Args {
@@ -21,6 +22,8 @@ pub struct Args {
     pub size: (i32, i32),
     pub snapshot: Option<PathBuf>,
     pub lang: Option<Lang>,
+    pub theme: Option<DisplayTheme>,
+    pub off: bool,
 }
 
 fn usage() -> &'static str {
@@ -35,6 +38,8 @@ Usage: falcotuner [--lang en|it] [--size WIDTHxHEIGHT]
   --list       print the PipeWire input ports and quit
   --lang       interface language for this session (default: follows FalcoMixer)
   --size       initial window size, for example 1366x768
+  --theme      display colour: studio, orange, red, yellow
+  --off        start with the tuner off
   --snapshot   development: save the window as PNG and quit",
         "\
 Uso: falcotuner [--lang en|it] [--size LARGHEZZAxALTEZZA]
@@ -46,6 +51,8 @@ Uso: falcotuner [--lang en|it] [--size LARGHEZZAxALTEZZA]
   --list       mostra le porte d'ingresso PipeWire ed esce
   --lang       lingua dell'interfaccia per questa sessione (predefinita: come FalcoMixer)
   --size       dimensione iniziale della finestra, ad esempio 1366x768
+  --theme      colore del display: studio, orange, red, yellow
+  --off        avvia con l'accordatore spento
   --snapshot   sviluppo: salva la finestra in PNG ed esce",
     )
 }
@@ -57,11 +64,21 @@ fn parse(mut it: impl Iterator<Item = String>) -> Result<Args, String> {
         size: (980, 600),
         snapshot: None,
         lang: None,
+        theme: None,
+        off: false,
     };
     let need = |what: &str| format!("{what} {}", tr("needs a value", "richiede un valore"));
     while let Some(arg) = it.next() {
         match arg.as_str() {
             "--demo" => a.demo = true,
+            "--off" => a.off = true,
+            "--theme" => {
+                let v = it.next().ok_or(need("--theme"))?;
+                a.theme = Some(DisplayTheme::from_key(&v).ok_or(tr(
+                    "--theme: use studio, orange, red or yellow",
+                    "--theme: usare studio, orange, red o yellow",
+                ))?);
+            }
             "--list" => a.list = true,
             "--snapshot" => a.snapshot = Some(it.next().ok_or(need("--snapshot"))?.into()),
             "--lang" => {
@@ -189,5 +206,11 @@ mod tests {
         assert!(p("--lang fr").is_err());
         assert_eq!(p("--help").unwrap_err(), "");
         assert!(p("--bogus").is_err());
+        assert_eq!(
+            p("--demo --theme red").unwrap().theme,
+            Some(DisplayTheme::Red)
+        );
+        assert!(p("--theme blue").is_err());
+        assert!(p("--off").unwrap().off);
     }
 }

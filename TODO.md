@@ -1,8 +1,8 @@
 # Falco Tuner · Stato dello sviluppo
 
-Aggiornato: 29 dicembre 2026 · versione 0.1.0 Alpha 1
+Aggiornato: 29 dicembre 2026 · versione 0.1.0 Alpha 2
 
-## Fatto (Alpha 1)
+## Fatto (Alpha 1 e 2)
 
 - [x] Workspace con crate separati: motore, pedale generico, Tuner pedale,
       ingressi PipeWire, vista GTK, app, host di prova.
@@ -20,7 +20,7 @@ Aggiornato: 29 dicembre 2026 · versione 0.1.0 Alpha 1
       `Footswitch`) e Tuner pedale con mandata pulita e mute di fine catena.
 - [x] Host di prova: catena simulata con code, base indipendente, mute
       utente, fader, rimozione, footswitch con tastiera, ingresso PipeWire.
-- [x] Test: 50 automatici (unità + accettazione sintetica del §8) e cattura
+- [x] Test: 52 automatici (unità + accettazione sintetica del §8) e cattura
       PipeWire reale su server privato (`tests/live.sh`).
 - [x] Packaging RPM (`packaging/`), desktop file, icona.
 - [x] Finestra compatta: ingresso e accordatura come pulsanti brevi
@@ -28,8 +28,15 @@ Aggiornato: 29 dicembre 2026 · versione 0.1.0 Alpha 1
       comandi della finestra; larghezza minima ~690 px.
 - [x] Correzioni dal primo avvio reale: porte annunciate in ritardo
       (la M-Track compariva come `#MONO`), selettore accordatura bloccato.
+- [x] Pulsante ON / OFF (spento: ingresso liberato, nessuna analisi,
+      display in BYPASS) e colori del display Studio, Arancione, Rosso,
+      Giallo (accordato sempre verde), ricordati nelle preferenze; colore
+      anche nell'host di prova. `--demo` non scrive più le preferenze.
+- [x] Legenda delle corde in fondo al display (`6·E2 5·A2 …`) secondo
+      strumento e accordatura, corda in accordatura evidenziata.
 - [x] README e HOWTO in inglese e italiano; pubblicazione su GitHub,
-      release 0.1.0 Alpha 1 con RPM per Fedora 45.
+      release 0.1.0 Alpha 1 e 0.1.0 Alpha 2 con RPM per Fedora 45
+      (Alpha 2 installata sulla macchina di sviluppo).
 
 ## Misurato (simulato o su server privato, non hardware)
 
@@ -45,7 +52,12 @@ Aggiornato: 29 dicembre 2026 · versione 0.1.0 Alpha 1
 
 ## Da collaudare sull'hardware (M-Track Duo, Fedora, quantum 128)
 
-- [ ] Basso Input 1 / chitarra Input 2: nomi reali delle porte, ordine dei canali.
+- [x] Nomi reali delle porte e ordine dei canali: `PCM2900C … Input 1 (FL)`
+      e `Input 2 (FR)` (verificato con `--list` e nell'app).
+- [ ] Primo uso con la chitarra su Input 2 fatto dall'utente (29/12): nessun
+      problema di riconoscimento segnalato, tempi e stabilità non misurati.
+- [ ] Pulsante ON/OFF sulla scheda reale: ingresso liberato da spento,
+      aggancio alla riaccensione.
 - [ ] Tempo di aggancio reale su E1, D1, E2, B3; stabilità della nota con
       corde reali (inarmonicità, battimenti, plettro vs dita).
 - [ ] Taratura di soglia YIN (0,12), gate (−56 dBFS), chiarezza minima (0,75),

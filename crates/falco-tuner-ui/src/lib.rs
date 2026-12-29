@@ -7,5 +7,8 @@ pub mod i18n;
 pub mod theme;
 pub mod widgets;
 
-pub use display::{TunerDisplay, View};
-pub use widgets::{FootswitchView, InstrumentSwitch, StringRow, compact_dropdown, picker_items};
+pub use display::{DisplayTheme, TunerDisplay, View};
+pub use widgets::{
+    FootswitchView, InstrumentSwitch, PowerButton, StringRow, ThemeButton, compact_dropdown,
+    picker_items,
+};

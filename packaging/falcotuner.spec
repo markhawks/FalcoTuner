@@ -2,7 +2,7 @@
 %global appid io.github.markhawks.FalcoTuner
 Name: falcotuner
 Version: 0.1.0
-Release: 0.1.alpha1%{?dist}
+Release: 0.2.alpha2%{?dist}
 Summary: Bass and guitar tuner for PipeWire, part of Falco Studio
 License: AGPL-3.0-or-later AND MIT AND Apache-2.0 AND (Apache-2.0 WITH LLVM-exception) AND BSD-3-Clause AND ISC AND Unicode-3.0
 Source0: %{name}-%{version}.tar.gz
@@ -48,6 +48,14 @@ cargo test --frozen --release --workspace
 %{_datadir}/%{name}/
 
 %changelog
+* Tue Dec 29 2026 FalcoTuner developers - 0.1.0-0.2.alpha2
+- ON/OFF button: off releases the input and stops the analysis.
+- Display colours Studio, Orange, Red, Yellow; in tune always green.
+- String legend at the bottom of the display (6-E2 5-A2 ...).
+- Compact window: input and tuning as short buttons, window controls.
+- Fixes: tuning selector not responding, stereo device listed as mono,
+  --demo no longer writes the preferences.
+
 * Tue Dec 29 2026 FalcoTuner developers - 0.1.0-0.1.alpha1
 - First alpha: YIN detector, guided and chromatic tuning for bass and guitar,
   PipeWire input with alias and per-port presets, Pedal Mode test host.

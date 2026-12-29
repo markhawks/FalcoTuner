@@ -5,8 +5,9 @@
 ![Falco Tuner](docs/standalone-demo.png)
 
 In alto ci sono il pulsante dell'**ingresso**, la matita per rinominarlo e il
-pulsante dell'**accordatura**. Al centro il display; sul lato destro
-**BASS / GUITAR**, sotto il display le corde, in fondo la riga di stato.
+pulsante dell'**accordatura**. Al centro il display. Sul lato destro,
+dall'alto: **ON / OFF**, **BASS / GUITAR** e il pallino del **colore del
+display**. Sotto il display le corde, in fondo la riga di stato.
 
 ## Scegliere l'ingresso
 
@@ -35,6 +36,23 @@ esempio il microfono del notebook.
   **D Standard** o **Cromatico**. La lista mostra le corde di ogni
   accordatura; il pulsante solo il nome.
 
+## Accendere e spegnere l'accordatore
+
+Premi **ON / OFF** in alto a destra. Da spento (spia scura) l'ingresso viene
+liberato, nulla viene analizzato e il display mostra **BYPASS**: utile mentre
+suoni e l'accordatore non serve. Ingresso, strumento e accordatura restano
+come sono; premi di nuovo per accordare. Lo stato è ricordato all'avvio
+successivo.
+
+![Accordatore spento](docs/standalone-off.png)
+
+## Colore del display
+
+Premi il pallino colorato in basso a destra e scegli **Studio** (verde acqua,
+il colore della suite), **Arancione**, **Rosso** o **Giallo**. I segni
+prendono il colore del tema; calante e crescente si riconoscono da freccia e
+parola, e l'accordato è sempre **verde**. La scelta è ricordata.
+
 ## Accordare
 
 1. Suona una corda e lasciala vibrare.
@@ -45,6 +63,12 @@ esempio il microfono del notebook.
    - **◀ rosso, CRESCENTE · ABBASSA**: la corda è alta, allentala;
    - **verde, ACCORDATO**: entro ±3 cent per 100 ms.
 4. Il numero sotto la nota è lo scostamento in cent, con il segno.
+5. La riga in fondo al display mostra come va accordata ogni corda
+   nell'accordatura scelta, per esempio `6·E2 5·A2 4·D3 3·G3 2·B3 1·E4`. La
+   corda che stai accordando è evidenziata, verde quando è accordata. Cambia
+   con l'accordatura e con lo strumento.
+
+   ![Chitarra in Drop D, display arancione](docs/display-guitar-dropd.png)
 
 La corda è riconosciuta da sola. Per una corda molto scordata, cliccala sotto
 il display (o premi **1–6**, numero della corda): resta il riferimento anche
@@ -94,6 +118,8 @@ catena.
 | `--demo` | corde simulate, senza PipeWire |
 | `--lang en` / `--lang it` | lingua per questa sessione |
 | `--size LxA` | dimensione della finestra |
+| `--theme NOME` | colore del display: `studio`, `orange`, `red`, `yellow` |
+| `--off` | avvia con l'accordatore spento |
 | `--snapshot FILE` | salva la finestra in PNG ed esce |
 
 Le preferenze sono in `~/.config/falcotuner/settings`. La lingua segue

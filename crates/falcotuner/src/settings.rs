@@ -5,6 +5,7 @@
 //! Plain text, one `key = value` per line, a `[port KEY]` header per port:
 //! readable, diffable and without extra dependencies.
 use falco_tuner_core::{Instrument, Preset};
+use falco_tuner_ui::DisplayTheme;
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
@@ -31,10 +32,24 @@ impl PortPrefs {
     }
 }
 
-#[derive(Clone, Debug, Default, PartialEq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Settings {
     pub last: Option<String>,
+    /// Tuner on (listening) or off (input released, nothing analysed).
+    pub enabled: bool,
+    pub theme: DisplayTheme,
     pub ports: BTreeMap<String, PortPrefs>,
+}
+
+impl Default for Settings {
+    fn default() -> Self {
+        Self {
+            last: None,
+            enabled: true,
+            theme: DisplayTheme::Studio,
+            ports: BTreeMap::new(),
+        }
+    }
 }
 
 impl Settings {
@@ -66,6 +81,12 @@ impl Settings {
             let (k, v) = (k.trim(), v.trim());
             match &current {
                 None if k == "last" && !v.is_empty() => s.last = Some(v.to_string()),
+                None if k == "enabled" => s.enabled = v != "false",
+                None if k == "theme" => {
+                    if let Some(t) = DisplayTheme::from_key(v) {
+                        s.theme = t;
+                    }
+                }
                 Some(port) => {
                     let p = s.ports.get_mut(port).expect("inserted above");
                     match k {
@@ -94,6 +115,8 @@ impl Settings {
         if let Some(l) = &self.last {
             out += &format!("last = {l}\n");
         }
+        out += &format!("enabled = {}\n", self.enabled);
+        out += &format!("theme = {}\n", self.theme.key());
         for (k, p) in &self.ports {
             out += &format!("\n[port {k}]\n");
             if let Some(a) = &p.alias {
@@ -138,6 +161,8 @@ mod tests {
     fn round_trip() {
         let mut s = Settings {
             last: Some("alsa_input.usb-M-Audio#FL".into()),
+            enabled: false,
+            theme: DisplayTheme::Orange,
             ..Default::default()
         };
         s.port("alsa_input.usb-M-Audio#FL", 0).alias = Some("Basso\nJazz".into());
@@ -147,6 +172,12 @@ mod tests {
         let text = s.serialize();
         let back = Settings::parse(&text);
         assert_eq!(back.last, s.last);
+        assert!(!back.enabled);
+        assert_eq!(back.theme, DisplayTheme::Orange);
+        // Missing keys: on, Studio theme.
+        let old = Settings::parse("last = x#FL\n");
+        assert!(old.enabled);
+        assert_eq!(old.theme, DisplayTheme::Studio);
         assert_eq!(
             back.ports["alsa_input.usb-M-Audio#FL"].alias.as_deref(),
             Some("Basso Jazz")

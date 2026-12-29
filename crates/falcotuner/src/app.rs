@@ -12,7 +12,8 @@ use falco_tuner_core::{
 };
 use falco_tuner_ui::i18n::{self, tr};
 use falco_tuner_ui::{
-    InstrumentSwitch, StringRow, TunerDisplay, View, compact_dropdown, picker_items, theme,
+    InstrumentSwitch, PowerButton, StringRow, ThemeButton, TunerDisplay, View, compact_dropdown,
+    picker_items, theme,
 };
 use gtk4::{self as gtk, glib, prelude::*};
 use std::cell::{Cell, RefCell};
@@ -73,6 +74,8 @@ pub fn port_short(p: &Port, alias: Option<&str>) -> String {
 /// Mutable state (no widgets: GTK signals may re-enter while it is borrowed).
 struct State {
     settings: Settings,
+    /// Preferences are written to disk (not in --demo).
+    persist: bool,
     ports: Vec<Port>,
     /// Keys shown in the input list, in order (may include a missing port).
     listed: Vec<String>,
@@ -101,6 +104,9 @@ impl State {
     }
 
     fn save(&self) {
+        if !self.persist {
+            return;
+        }
         if let Err(e) = self.settings.save(&Settings::path()) {
             eprintln!("falcotuner: saving preferences: {e}");
         }
@@ -122,6 +128,13 @@ impl State {
             self.message = None;
             return;
         };
+        if !self.settings.enabled {
+            // Off: input released, nothing analysed; the choices stay.
+            self.message = None;
+            let prefs = self.prefs(&key);
+            self.tuner.configure(prefs.instrument, prefs.preset);
+            return;
+        }
         let prefs = self.prefs(&key);
         self.tuner.configure(prefs.instrument, prefs.preset);
         self.reconfigure_analyzer();
@@ -204,6 +217,12 @@ pub fn build(app: &gtk::Application, args: &Args) {
     } else {
         Settings::load(&Settings::path())
     };
+    if let Some(t) = args.theme {
+        settings.theme = t;
+    }
+    if args.off {
+        settings.enabled = false;
+    }
     let rate = 48_000;
     let (analyzer, feed) =
         Analyzer::spawn(AnalyzerConfig::new(detector_for(Instrument::Bass, rate)));
@@ -223,6 +242,7 @@ pub fn build(app: &gtk::Application, args: &Args) {
     };
     let state = Rc::new(RefCell::new(State {
         settings,
+        persist: !demo_mode,
         ports,
         listed: vec![],
         selected: None,
@@ -364,7 +384,42 @@ pub fn build(app: &gtk::Application, args: &Args) {
         }
         defer_controls(&ui, &st);
     });
-    body.append(instrument.widget());
+    // Right side: ON/OFF on top, instrument in the middle, display colour
+    // at the bottom (no extra width).
+    let st = state.clone();
+    let uc = ui_cell.clone();
+    let power = PowerButton::new(move |on| {
+        {
+            let mut s = st.borrow_mut();
+            if s.settings.enabled == on {
+                return;
+            }
+            s.settings.enabled = on;
+            s.save();
+            s.start();
+        }
+        if let Some(ui) = uc.borrow().clone() {
+            defer_controls(&ui, &st);
+        }
+    });
+    let st = state.clone();
+    let theme_button = ThemeButton::new(move |t| {
+        let mut s = st.borrow_mut();
+        s.settings.theme = t;
+        s.save();
+    });
+    // Read first: setting the toggle runs its handler, which borrows.
+    let (saved_theme, enabled) = {
+        let s = state.borrow();
+        (s.settings.theme, s.settings.enabled)
+    };
+    theme_button.set(saved_theme);
+    power.widget().set_active(enabled);
+    let side = gtk::Box::new(gtk::Orientation::Vertical, 10);
+    side.append(power.widget());
+    side.append(instrument.widget());
+    side.append(theme_button.widget());
+    body.append(&side);
 
     let root = gtk::Box::new(gtk::Orientation::Vertical, 0);
     root.append(&body);
@@ -622,8 +677,19 @@ fn refresh_display(u: &Ui, st: &Shared) {
         instrument: s.tuner.instrument(),
         preset: s.tuner.preset(),
         pinned: s.tuner.pinned(),
-        bypass: false,
-        message: s.fatal.clone().or_else(|| s.message.clone()),
+        bypass: !s.settings.enabled,
+        message: if s.settings.enabled {
+            s.fatal.clone().or_else(|| s.message.clone())
+        } else {
+            Some(
+                tr(
+                    "Tuner off · press ON to tune",
+                    "Accordatore spento · premi ON per accordare",
+                )
+                .into(),
+            )
+        },
+        theme: s.settings.theme,
         source: s.selected.as_ref().map(|k| {
             let alias = s.settings.ports.get(k).and_then(|p| p.alias.as_deref());
             s.port(k)
@@ -645,13 +711,17 @@ fn refresh_display(u: &Ui, st: &Shared) {
                     .unwrap_or_else(|| alias.unwrap_or(k).to_string())
             })
             .unwrap_or_else(|| tr("no input selected", "nessun ingresso scelto").into());
-        let state = match reading.status {
-            Status::NoInput => tr("waiting", "in attesa"),
-            Status::Silence => tr("silence", "silenzio"),
-            Status::Unstable => tr("unstable signal", "segnale instabile"),
-            Status::Pitched => tr("listening", "in ascolto"),
+        let state = if !s.settings.enabled {
+            tr("OFF, input released", "SPENTO, ingresso libero")
+        } else {
+            match reading.status {
+                Status::NoInput => tr("waiting", "in attesa"),
+                Status::Silence => tr("silence", "silenzio"),
+                Status::Unstable => tr("unstable signal", "segnale instabile"),
+                Status::Pitched => tr("listening", "in ascolto"),
+            }
         };
-        let mode = if s.demo.is_some() {
+        let mode = if !s.persist {
             tr("SIMULATED signal", "segnale SIMULATO")
         } else {
             "PipeWire"

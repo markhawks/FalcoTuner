@@ -1,6 +1,6 @@
 # Falco Tuner · Architettura e decisioni
 
-Stato: Alpha 1 (29 dicembre 2026). Riferimento funzionale: `FalcoTuner_SPEC.md`.
+Stato: Alpha 2 (29 dicembre 2026). Riferimento funzionale: `FalcoTuner_SPEC.md`.
 
 ## 1. Coerenza con la suite
 
