@@ -1,0 +1,129 @@
+window {background:#15171a;color:#eee;}
+.top {background:linear-gradient(#333841,#1b1e22);border-bottom:3px solid #090a0b;padding:6px 15px;font-size:16px;}
+.brand {font-weight:800;font-size:24px;}
+.top button,.transport-dock button,dropdown button {background:#16191d;color:white;border:1px solid #737981;border-radius:6px;padding:3px 10px;}
+.top button:hover, .transport-dock button:hover {background:#424850;}
+.top button.file, .top menubutton.file > button {min-width:34px;min-height:32px;}
+.top button:disabled, .transport-dock button:disabled {color:#6d7177;border-color:#44484e;background:#16191d;}
+.transport-dock button:disabled image {opacity:0.45;}
+.top menubutton.about > button {border:none;background:none;box-shadow:none;padding:0 4px;min-height:0;}
+.top menubutton.about > button:hover {background:#ffffff12;}
+.strip {border-left:1px solid #66696c;border-right:2px solid #08090a;border-top:2px solid #707276;}
+.console-surface, .transport-dock {border-top:2px solid #707276;}
+.transport-dock {border-right:1px solid #ffffff14;font-size:16px;}
+.key {background:linear-gradient(#515256,#343538 14%,#202124 90%,#121315);border:2px solid #090909;border-radius:7px;box-shadow:inset 0 1px 2px #eee,inset 0 0 0 3px #181818,0 5px 7px #0009;color:#eee;font-size:20px;font-weight:bold;text-shadow:0 1px 2px black;padding:0;min-height:0;}
+.key:hover {color:white;box-shadow:inset 0 1px 4px white,0 4px 5px black;}
+.key:checked {background:linear-gradient(#312513,#503b16);color:#ffdc76;box-shadow:inset 0 0 5px #ffcf52,0 2px 3px black;}
+.mute:checked {background:#602426;color:white;box-shadow:inset 0 0 5px #ff8569;}
+*:focus-visible {outline:2px solid white;outline-offset:-3px;}
+.channel-name > button { background: transparent; padding: 0; border: 0; box-shadow: none; min-height: 0; }
+.channel-name > button:hover { background: rgba(255,255,255,0.055); }
+.center-dial { min-width: 28px; min-height: 28px; padding: 1px; border-radius: 6px; border: 1px solid #090a0b; background: linear-gradient(#42454a,#1c1e20); box-shadow: inset 0 1px 1px #ffffff42, 0 2px 3px #0007; color: #eee; }
+.center-dial:hover { background: #555b61; }
+.center-dial:active { background: #151617; }
+.key.align-master { font-size: 15px; color: #ffdc76; }
+.key.align-master:disabled { color: #a4a5a8; background: #232529; box-shadow: inset 0 1px 3px #090909; }
+.key.align-master:active { background: #503b16; box-shadow: inset 0 0 4px #ffcf52; }
+popover.rename.bass { --strip-color: #16e7dd; }
+popover.rename.browser { --strip-color: #20baff; }
+popover.rename.mic { --strip-color: #bf83ff; }
+popover.rename.master { --strip-color: #ffca42; }
+popover.rename > contents {
+  background: linear-gradient(#373a3f, #202226);
+  color: #eee; padding: 16px; border: 1px solid #65676b; border-radius: 10px;
+  box-shadow: 0 4px 12px #0009, inset 0 1px #ffffff20;
+}
+popover.rename > arrow { background: #373a3f; border-color: #65676b; }
+.rename .rename-title { font-size: 17px; font-weight: bold; border-left: 4px solid var(--strip-color); padding-left: 9px; }
+.rename entry { background: #121315; color: #f5f5f6; caret-color: var(--strip-color); border: 1px solid #08090a; box-shadow: inset 0 2px 3px #0009; padding: 6px 9px; }
+.rename entry:focus-within { outline: 1px solid var(--strip-color); outline-offset: 0; }
+.rename entry selection { background: var(--strip-color); color: #111215; }
+.rename button { background: linear-gradient(#45474b,#222427); color: #eee; font-weight: bold; border: 1px solid #08090a; box-shadow: inset 0 1px #ffffff40, 0 2px 3px #0007; padding: 6px 12px; }
+.rename button.suggested-action { color: var(--strip-color); border-color: var(--strip-color); }
+.rename button:hover { background: #51555a; }
+.rename button:active { background: #141518; }
+.rename button.led-color { background: var(--led); min-width: 32px; min-height: 32px; padding: 0; border-radius: 50%; border: 2px solid #101113; color: #08090a; font-size: 18px; font-weight: bold; text-shadow: none; box-shadow: inset 0 2px 3px #ffffff90, inset 0 -3px 4px #0005; }
+.rename button.led-color:hover, .rename button.led-color:checked { border-color: #fff; }
+.led-color.red { --led: #ff4036; }
+.led-color.yellow { --led: #ffe544; }
+.led-color.green { --led: #47ff76; }
+.led-color.orange { --led: #ff912e; }
+.led-color.blue { --led: #49aaff; }
+/* Le liste GTK usano una superficie separata dal pulsante. */
+dropdown popover > contents, dropdown popover > arrow {
+  background: #282b30; color: #eee; border: 1px solid #676a70;
+}
+dropdown popover listview, dropdown popover scrolledwindow, dropdown popover viewport {
+  background: #282b30; color: #eee;
+}
+dropdown popover row { background: #282b30; color: #eee; border-radius: 4px; padding: 6px 10px; }
+dropdown popover row:hover, dropdown popover row:focus { background: #444950; color: white; }
+dropdown popover row:selected, dropdown popover row:selected:hover { background: #503b16; color: #ffdc76; }
+dropdown popover row image { color: #ffdc76; margin-left: 9px; }
+.top menubutton > button:checked, .transport-dock menubutton > button:checked { background: #41444a; color: #ffdc76; border-color: #c39c50; }
+.rename switch { background: #15171a; border: 1px solid #060708; }
+.rename switch:checked { background: #71501b; }
+.rename switch slider { background: linear-gradient(#f4f4f4,#90949a); }
+.rename switch:checked slider { background: linear-gradient(#ffe49b,#e0a122); }
+.top .quantum, .transport-dock .quantum { background:linear-gradient(#070e11,#102022);border:1px solid #536065;border-radius:7px;box-shadow:inset 0 2px 4px #000,0 1px #ffffff18;padding:2px 10px; }
+.quantum .digits {font:bold 26px monospace;color:#55ffdf;text-shadow:0 0 6px #16e7dd66;}
+.quantum .legend {font:bold 11px sans-serif;letter-spacing:1px;color:#aabdc1;}
+.quantum .clock {font:13px monospace;color:#e0f3f5;}
+.top .request > button, .transport-dock .request > button { background:linear-gradient(#100f0a,#241e12);border:1px solid #736746;box-shadow:inset 0 2px 4px #000;padding:2px 10px;min-width:94px;}
+.top .request > button:hover, .transport-dock .request > button:hover {border-color:#ffcf61;}
+.request .legend {font:bold 11px sans-serif;letter-spacing:1px;color:#dfc694;}
+.request .digits {font:bold 17px monospace;color:#ffd675;text-shadow:0 0 5px #ffbd4255;}
+.top button.transport, .transport-dock button.transport {color:#58ffbc;min-width:34px;min-height:32px;}
+.top button.transport.stop, .transport-dock button.transport.stop {color:#ff9979;}
+.transport image {-gtk-icon-size:20px;}
+.dock-title {font:bold 11px sans-serif;letter-spacing:1px;color:#aabdc1;margin-top:6px;}
+.transport-dock .quantum {padding:2px 6px;}
+.transport-dock .request > button {min-width:0;padding:2px 6px;}
+.transport-dock button.key.fx-switch {font-size:14px;padding:6px 8px;min-width:58px;min-height:40px;background:linear-gradient(#515256,#343538 14%,#202124 90%,#121315);border:2px solid #090909;border-radius:7px;}
+.transport-dock button.key.fx-switch:checked {background:linear-gradient(#1d2a33,#24485a);color:#8fe3ff;box-shadow:inset 0 0 6px #5fd0ff,0 2px 3px black;}
+.fx-row {margin-bottom:4px;}
+.fx-knob {min-width:62px;}
+.fx-label {font-size:11px;color:#c9d3d6;}
+.fx-value {font:bold 11px monospace;color:#e8ecee;}
+.fx-dial:focus-visible {outline:2px solid #ffdc76;outline-offset:-2px;border-radius:30px;}
+.key.fx {font-size:16px;}
+.key.fx:checked {background:linear-gradient(#1d2a33,#24485a);color:#8fe3ff;box-shadow:inset 0 0 5px #5fd0ff,0 2px 3px black;}
+.tones {background:#15181ccc;border:1px solid #08090a;box-shadow:inset 0 1px 3px #000;border-radius:7px;margin:2px 6px;padding:2px 5px;color:#d4dde2;font:bold 12px sans-serif;}
+.tones .tone-reset {font:bold 12px monospace;min-width:54px;min-height:22px;color:#75efde;background:#080e10;border:1px solid #4f595e;border-radius:4px;padding:0;}
+.tones .tone-reset:hover {border-color:#75efde;}
+.tones .low {color:#81bdff;}
+.tones .mid {color:#ffc460;}
+.tones .high {color:#ff8790;}
+.input-probe > button {background:#1d2224;border:1px solid #16e7dd88;border-radius:9px;box-shadow:inset 0 1px 2px #0008;color:#d9f6f2;font:bold 10px sans-serif;letter-spacing:1px;min-height:18px;padding:0 7px;}
+.input-probe.pinned > button,.input-probe > button:hover,.input-probe > button:checked {border-color:#16e7dd;background:#17302f;}
+.input-probe {background:none;box-shadow:none;border:none;padding:0;min-height:0;}
+.input-probe > button:focus-visible {outline:2px solid #16e7dd;outline-offset:1px;}
+.probe-led {min-width:7px;min-height:7px;border-radius:4px;background:#4a5154;box-shadow:inset 0 1px 1px #0009;}
+.probe-led.quiet {background:#2f6a4a;}
+.probe-led.signal {background:#3dff8a;box-shadow:0 0 4px #3dff8a;}
+.probe-led.clip {background:#ff4d4d;box-shadow:0 0 4px #ff4d4d;}
+.probe-face {background:linear-gradient(#080e10,#112124);border:1px solid #486464;border-radius:7px;box-shadow:inset 0 2px 6px #000;padding:10px;color:#becfd2;font:bold 12px sans-serif;}
+.probe-value {font:bold 20px monospace;color:#54ffdc;text-shadow:0 0 6px #16e7dd66;}
+.probe-clip {font-weight:bold;color:#ff8383;}
+.probe-dock {--strip-color:#16e7dd;background:linear-gradient(#30353a,#1a1e22);border-right:2px solid #08090a;padding:18px 9px;}
+.tones button.eq-reset {min-width:22px;min-height:26px;padding:1px;color:#ffda8b;background:#24282c;border:1px solid #676053;border-radius:4px;}
+.tones button.eq-reset:hover {background:#594524;}
+.rename spinbutton {background:#14171a;color:#eee;border:1px solid #555b61;border-radius:6px;}
+.rename spinbutton button {padding:2px 4px;min-width:18px;}
+.fx-frame {background:linear-gradient(#ffffff0a,#00000018);border:1px solid #4c535b;border-radius:9px;box-shadow:inset 0 1px #ffffff14,0 1px 3px #000000a0;padding:2px 4px 8px 4px;}
+.fx-frame > .dock-title {margin-top:4px;margin-bottom:2px;}
+.panel-handle {min-width:6px;background:linear-gradient(90deg,#090a0b,#2a2e33 50%,#090a0b);}
+.panel-handle:hover {background:linear-gradient(90deg,#090a0b,#5d646c 50%,#090a0b);}
+.panel-handle:focus-visible {background:linear-gradient(90deg,#090a0b,#ffdc76 50%,#090a0b);}
+.gain-knob {min-width:0;margin-top:2px;background:none;}
+.gain-knob .fx-label {font:bold 11px sans-serif;letter-spacing:1px;color:#c9d3d6;}
+.gain-knob .fx-value {font:bold 11px monospace;}
+.lcd-frame .lcd-view {min-height:26px;font-size:12px;padding:0 6px;}
+.lcd-frame .lcd-view:checked {background:linear-gradient(#2a3518,#3f5220);color:#d8f59a;box-shadow:inset 0 0 5px #a9d55a,0 2px 3px black;}
+.lcd-frame .lcd-knob .fx-label, .lcd-frame .lcd-knob .fx-value {font-size:10px;}
+.fx-title {margin-top:6px;}
+.fx-title > .dock-title {margin-top:0;}
+.lcd-settings > button {min-width:26px;min-height:24px;padding:2px 4px;border:none;background:none;box-shadow:none;color:#aabdc1;}
+.lcd-settings > button:hover {background:#2c3036;}
+.lcd-settings > button:focus-visible {outline:2px solid #9fd36b;}
+.lcd:focus-visible {outline:2px solid #9fd36b;outline-offset:2px;}

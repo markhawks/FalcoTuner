@@ -1,0 +1,13 @@
+[package]
+name = "falcotuner"
+description = "Chromatic and guided tuner for bass and guitar, part of Falco Studio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+gtk4.workspace = true
+falco-tuner-core.workspace = true
+falco-pw-input.workspace = true
+falco-tuner-ui.workspace = true

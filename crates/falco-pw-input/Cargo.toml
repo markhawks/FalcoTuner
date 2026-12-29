@@ -1,0 +1,12 @@
+[package]
+name = "falco-pw-input"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+pipewire.workspace = true
+
+[dev-dependencies]
+falco-tuner-core.workspace = true

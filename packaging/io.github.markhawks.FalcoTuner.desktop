@@ -1,0 +1,24 @@
+[Desktop Entry]
+Type=Application
+Name=FalcoTuner
+GenericName=Instrument Tuner
+GenericName[it]=Accordatore
+Comment=Tune bass and guitar from a PipeWire input: guided strings or chromatic
+Comment[it]=Accorda basso e chitarra da un ingresso PipeWire: corde guidate o cromatico
+Exec=falcotuner
+Icon=io.github.markhawks.FalcoTuner
+Terminal=false
+Categories=AudioVideo;Audio;Music;
+Keywords=Tuner;Bass;Guitar;PipeWire;Chromatic;Accordatore;Basso;Chitarra;
+StartupNotify=true
+Actions=Demo;PedalHost;
+
+[Desktop Action Demo]
+Name=Open Demo (simulated strings)
+Name[it]=Apri demo (corde simulate)
+Exec=falcotuner --demo
+
+[Desktop Action PedalHost]
+Name=Pedal Mode test host
+Name[it]=Host di prova Modalità pedale
+Exec=falco-pedal-host

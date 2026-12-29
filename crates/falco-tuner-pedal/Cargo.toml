@@ -1,0 +1,10 @@
+[package]
+name = "falco-tuner-pedal"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+falco-tuner-core.workspace = true
+falco-pedal.workspace = true

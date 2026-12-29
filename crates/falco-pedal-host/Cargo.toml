@@ -1,0 +1,15 @@
+[package]
+name = "falco-pedal-host"
+description = "Test host for Falco Studio virtual pedals (Tuner pedal demo)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+gtk4.workspace = true
+falco-tuner-core.workspace = true
+falco-pedal.workspace = true
+falco-tuner-pedal.workspace = true
+falco-pw-input.workspace = true
+falco-tuner-ui.workspace = true
